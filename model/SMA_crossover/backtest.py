@@ -5,8 +5,13 @@ from Core.Data import get_data
 from Core.Validator import validate_data
 from Core.Ticker import Ticker
 
-# Settings
-FAST_SMA = 9
-SLOW_SMA = 21
+from .strategy import indicators
+
 
 ticker = Ticker["TATASTEEL"]
+
+df = get_data(ticker, "2026-01-01", "2026-02-02", "5m")
+
+df = validate_data(df)
+
+indicators(df)
